@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#F4F7F4,#0B1511);--card:light-dark(#fff,#13201A);--ink:light-dark(#0F1F19,#EAF2EC);--mu:light-dark(#5E6F66,#93A69B);--ln:light-dark(#E1E8E2,#21342B);--g:light-dark(#0F6B4E,#35C17E);--gs:light-dark(#E3F2EA,#173326);--gold:#F2B33D;--red:light-dark(#C2412D,#F07A64);--hero:linear-gradient(145deg,#0B4A37,#127052 60%,#1A8A63)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 calc(220px + env(safe-area-inset-bottom))}
 h1,h2,h3{line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}h2{font-size:20px;margin:26px 0 12px}h3{font-size:17px}
 input,select,button{font:inherit;font-size:16px;color:inherit}
 input,select{width:100%;background:var(--bg);border:1.5px solid var(--ln);border-radius:12px;padding:11px 13px;min-height:46px;color:var(--ink)}
@@ -179,10 +179,10 @@ svg text{fill:var(--mu);font-size:11px}
 
 <!-- NAV, FAB, SHEET, TOUR -->
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--ln);padding:6px 4px calc(64px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:5}
 nav a{color:var(--mu);text-decoration:none;font-size:11px;font-weight:600;display:grid;justify-items:center;gap:3px;padding:4px 0;min-height:48px}
 nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}nav a.on{color:var(--g)}
-#fab{position:fixed;right:max(18px,calc(50% - 342px));bottom:calc(80px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:20px;background:var(--g);border:0;color:#fff;font-size:30px;font-weight:400;box-shadow:0 8px 24px #0B4A3766;z-index:6;padding:0}
+#fab{position:fixed;right:max(18px,calc(50% - 342px));bottom:calc(140px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:20px;background:var(--g);border:0;color:#fff;font-size:30px;font-weight:400;box-shadow:0 8px 24px #0B4A3766;z-index:6;padding:0}
 .ov{position:fixed;inset:0;background:#0008;z-index:10;display:none;align-items:flex-end;justify-content:center}.ov.open{display:flex}
 .sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));animation:up .25s ease-out}
 .sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--ln);margin:0 auto 12px}@keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -192,7 +192,7 @@ nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;
 .cgrid button.on,.achips button.on{border-color:var(--g);background:var(--gs)}.cgrid .dot{width:34px;height:34px;font-size:13px}
 .achips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.achips button{flex:none;display:flex;gap:8px;align-items:center;border-radius:14px;padding:6px 12px 6px 6px;font-size:14px}.achips .dot{width:30px;height:30px;border-radius:9px;font-size:12px}
 .sl{font-size:13px;color:var(--mu);font-weight:600;margin:14px 0 8px}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 16px;display:none;gap:14px;align-items:center;z-index:40;font-size:15px;max-width:92vw;font-weight:500}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(210px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 16px;display:none;gap:14px;align-items:center;z-index:40;font-size:15px;max-width:92vw;font-weight:500}
 #toast button{color:var(--gold);border:0;background:none;min-height:32px;padding:0}
 #tBlock{position:fixed;inset:0;z-index:25}#tRing{position:fixed;z-index:26;border-radius:18px;box-shadow:0 0 0 3px var(--gold),0 0 0 9999px #000000b0;pointer-events:none;transition:all .25s}
 #tTip{position:fixed;z-index:27;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--card);border-radius:18px;padding:16px;box-shadow:0 10px 30px #0006}
@@ -241,11 +241,11 @@ const LSget=k=>{try{return JSON.parse(localStorage.getItem('ruvieh_'+k))}catch(e
 const sync=(t,ok)=>{$('#sync').title=t;$('#sync').classList.toggle('ok',!!ok)};
 const T=()=>sb.from('ruvieh_items');
 function put(key,item){const a=S[key],i=a.findIndex(x=>x.id==item.id);i<0?a.push(item):a[i]=item;render();
- if(local)LSset(key,a);else T().upsert({id:item.id,kind:KIND[key],data:item}).then(({error})=>error?toast('Gagal simpan, cek koneksi'):sync('Tersinkron',1))}
+ if(local)LSset(key,a);else T().upsert({id:item.id,kind:KIND[key],data:item}).then(({error})=>error?toast('Gagal simpan: '+error.message):sync('Tersinkron',1))}
 function del(key,id){const it=S[key].find(x=>x.id==id);if(!it)return;S[key]=S[key].filter(x=>x.id!=id);render();
  if(local)LSset(key,S[key]);else T().delete().eq('id',id).then(({error})=>error&&toast('Gagal hapus'));
  toast({tx:'Transaksi',goals:'Goal',acct:'Rekening'}[key]+' dihapus',()=>put(key,it))}
-let stm;function saveSet(){clearTimeout(stm);stm=setTimeout(()=>{if(local)LSset('set',S.set);else T().upsert({id:'set_'+user.id,kind:'set',data:S.set}).then(({error})=>error&&toast('Gagal simpan'))},600)}
+let stm;function saveSet(){clearTimeout(stm);stm=setTimeout(()=>{if(local)LSset('set',S.set);else T().upsert({id:'set_'+user.id,kind:'set',data:S.set}).then(({error})=>error&&toast('Gagal simpan: '+error.message))},600)}
 async function load(){
  if(local){S.tx=LSget('tx')||[];S.goals=LSget('goals')||[];S.acct=LSget('acct')||[];S.set=LSget('set')||{};sync('Tersimpan di HP ini');return}
  sync('Memuat…');let all=[],f=0;
@@ -445,11 +445,11 @@ const TOUR=[
  {t:'transaksi',s:'#catBars',h:'Lihat ke mana uangnya',p:'Rekap pengeluaran per kategori tiap bulan. Di bawahnya ada riwayat yang bisa difilter per rekening.'},
  {t:'goals',s:'#t-goals .row',h:'Goals tabungan',p:'Bikin target nabung. Ruvieh ngitung kapan tercapai dan harus nabung berapa per bulan.'},
  {t:'rencana',s:'#pSeg',h:'Rencana',p:'Proyeksi kekayaan beberapa tahun ke depan dan simulasi hasil berbagai instrumen investasi.'},
- {t:'belajar',s:'#mods',h:'Kelas Ruvieh',p:'Pelajaran singkat keuangan, investasi dan bisnis, lengkap dengan kuis.'},
+ {t:'belajar',s:'#mods .mod-h',h:'Kelas Ruvieh',p:'Pelajaran singkat keuangan, investasi dan bisnis, lengkap dengan kuis.'},
  {t:'beranda',s:'#btnSet',h:'Pengaturan',p:'Ubah nama dan budget, ulangi tutorial ini, backup data, atau keluar dari akun.'}];
-let ti=0;function tour(i){ti=i;const st=TOUR[i];if(!st){$('#tour').hidden=true;S.set.tour='1';saveSet();toast('Siap! Tap + buat catat transaksi pertama.');return}
+const r0=el=>el.offsetHeight>innerHeight*.5?'start':'center';let ti=0;function tour(i){ti=i;const st=TOUR[i];if(!st){$('#tour').hidden=true;S.set.tour='1';saveSet();toast('Siap! Tap + buat catat transaksi pertama.');return}
  close();$('#tour').hidden=false;if(location.hash!='#'+st.t)location.hash='#'+st.t;
- setTimeout(()=>{const el=$(st.s);el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect(),p=6,R=$('#tRing').style;
+ setTimeout(()=>{const el=$(st.s);el.scrollIntoView({block:r0(el)});const r=el.getBoundingClientRect(),p=6,R=$('#tRing').style;
   R.left=r.left-p+'px';R.top=r.top-p+'px';R.width=r.width+2*p+'px';R.height=Math.min(r.height+2*p,innerHeight*.6)+'px';
   const tip=$('#tTip').style;if(r.top+r.height/2>innerHeight/2){tip.top='';tip.bottom=innerHeight-r.top+18+'px'}else{tip.bottom='';tip.top=Math.min(r.bottom,innerHeight*.6)+18+'px'}
   $('#tN').textContent=`${i+1} dari ${TOUR.length}`;$('#tH').textContent=st.h;$('#tP').textContent=st.p;$('#tNext').textContent=i==TOUR.length-1?'Selesai':'Lanjut'},120)}
