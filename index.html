@@ -251,7 +251,8 @@ async function load(){
  sync('Memuat…');let all=[],f=0;
  for(;;){const{data,error}=await T().select('id,kind,data').order('id').range(f,f+999);if(error){sync('Gagal memuat');toast('Gagal memuat data');return}all=all.concat(data);if(data.length<1000)break;f+=1000}
  const n={tx:[],goals:[],acct:[],set:{}};all.forEach(r=>{if(r.kind=='set')n.set=r.data||{};else if(KEY[r.kind])n[KEY[r.kind]].push(Object.assign({},r.data,{id:r.id}))});S=n;sync('Tersinkron',1)}
-async function start(){$('#auth').hidden=true;await load();fillSet();render();route();onboard()}
+let ready=false,pend='';
+async function start(){$('#auth').hidden=true;await load();fillSet();render();ready=true;route();onboard();if(pend&&S.set.name){const k=pend;pend='';setTimeout(()=>addTx(k),300)}}
 const CFG=window.RUVIEH_CONFIG||{};
 if(CFG.url&&CFG.anonKey&&!CFG.anonKey.startsWith('PASTE')&&window.supabase){sb=supabase.createClient(CFG.url,CFG.anonKey);
  sb.auth.getSession().then(({data})=>{if(data.session){user=data.session.user;start()}else $('#auth').hidden=false});
@@ -351,7 +352,7 @@ function acctForm(x){x=x||{};let type=x.type||'Bank',pre=x.bank||'',color=x.colo
   const d=sh.querySelector('#xD');if(d)d.onclick=()=>{close();del('acct',x.id)}})}
 
 /* ---------- add tx ---------- */
-function addTx(){if(!S.acct.length){toast('Tambah rekening dulu ya');acctForm();return}
+function addTx(k0){if(typeof k0!='string')k0='';if(!S.acct.length){toast('Tambah rekening dulu ya');acctForm();return}
  let kind='out',cat='Makan',a1=acc(S.set.lastAcc)?S.set.lastAcc:S.acct[0].id,a2=(S.acct.find(a=>a.id!=a1)||{}).id;
  const chips=(sel,id)=>S.acct.map(a=>`<button type="button" class="${a.id==sel?'on':''}" data-a="${esc(a.id)}">${dot(a.name,a.color)}${esc(a.name)}</button>`).join('');
  sheet(`<div class="seg" id="aK"><button class="on" data-k="out">Keluar</button><button data-k="in">Masuk</button><button data-k="tr">Transfer</button></div>
@@ -373,7 +374,7 @@ function addTx(){if(!S.acct.length){toast('Tambah rekening dulu ya');acctForm();
    const t={id:nid(),kind,amt:a,acc:a1,note:q('#aN').value.trim(),date:q('#aD').value||today(),ts:Date.now()};
    if(kind=='tr'){t.to=a2;t.fee=num(q('#aFee').value)}else t.cat=cat;
    put('tx',t);S.set.lastAcc=a1;saveSet();close();toast(kind=='tr'?`Transfer ${short(a)} tersimpan`:`${kind=='out'?'Pengeluaran':'Pemasukan'} ${short(a)} tersimpan`)};
-  setTimeout(()=>A.focus(),250)})}
+  if(k0)q(`#aK [data-k=${k0}]`).click();setTimeout(()=>A.focus(),250)})}
 $('#fab').onclick=addTx;
 
 /* ---------- goals ---------- */
@@ -480,7 +481,8 @@ function onboard(){if(S.set.name){if(!S.set.tour)tour(0);return}
 
 /* ---------- route ---------- */
 const TABS=['beranda','transaksi','goals','rencana','belajar'];
-function route(){const t=(location.hash||'#beranda').slice(1),ok=TABS.includes(t)?t:'beranda';$$('.tab').forEach(s=>s.hidden=s.id!='t-'+ok);$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==ok));$('#fab').style.display=['beranda','transaksi'].includes(ok)?'':'none';drawP();if($('#tour').hidden)scrollTo(0,0)}
+function route(){const h=location.hash;if(h.startsWith('#add')){const k=h=='#add-in'?'in':h=='#add-tr'?'tr':'out';history.replaceState(null,'','#beranda');if(ready&&S.set.name)setTimeout(()=>addTx(k),300);else pend=k}
+ const t=(location.hash||'#beranda').slice(1),ok=TABS.includes(t)?t:'beranda';$$('.tab').forEach(s=>s.hidden=s.id!='t-'+ok);$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==ok));$('#fab').style.display=['beranda','transaksi'].includes(ok)?'':'none';drawP();if($('#tour').hidden)scrollTo(0,0)}
 addEventListener('hashchange',route);
 function render(){renderHome();renderTx();renderGoals();renderPlan();renderLearn()}
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
