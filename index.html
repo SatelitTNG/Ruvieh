@@ -343,17 +343,19 @@ function acctForm(x){x=x||{};let type=x.type||'Bank',pre=x.bank||'',color=x.colo
  <div class="cgrid" id="xP" style="margin:12px 0"></div>
  <div style="display:grid;gap:12px"><label>Nama (bisa dibedain, mis. "BCA Gaji")<input id="xN" value="${esc(x.name||'')}"></label>
  <label>Saldo awal <span style="font-weight:400">(kartu kredit: isi tagihan yang belum dibayar)</span><input id="xI" class="money" inputmode="numeric" value="${L(x.init)}" placeholder="0"></label>
- <button class="pri" id="xS" style="min-height:52px">Simpan</button>${x.id?'<button id="xD" style="color:var(--red)">Hapus rekening</button>':''}<button data-close>Batal</button></div>`,sh=>{
+ ${x.id&&x.bank=='Kartu kredit'?'<button class="pri" id="xPay" style="min-height:52px;background:var(--gold);border-color:var(--gold);color:#0F1F19">Bayar tagihan</button>':''}<button class="pri" id="xS" style="min-height:52px">Simpan</button>${x.id?'<button id="xD" style="color:var(--red)">Hapus rekening</button>':''}<button data-close>Batal</button></div>`,sh=>{
   const dp=()=>sh.querySelector('#xP').innerHTML=PRE[type].map(([n,c])=>`<button class="${n==pre?'on':''}" data-n="${esc(n)}" data-c="${c}">${dot(n,c)}${esc(n)}</button>`).join('');dp();
   sh.querySelector('#xT').onclick=e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;sh.querySelectorAll('#xT button').forEach(q=>q.classList.toggle('on',q==b));dp()};
   sh.querySelector('#xP').onclick=e=>{const b=e.target.closest('button');if(!b)return;const N=sh.querySelector('#xN');if(!N.value||N.value==pre)N.value=b.dataset.n;pre=b.dataset.n;color=b.dataset.c;dp()};
   sh.querySelector('#xS').onclick=()=>{const n=sh.querySelector('#xN').value.trim()||pre;if(!n){toast('Pilih bank atau isi nama');return}
    put('acct',{id:x.id||nid(),ts:x.ts||Date.now(),type,bank:pre,name:n,color:color||'#5E6F66',init:String((pre=='Kartu kredit'?-1:1)*num(sh.querySelector('#xI').value))});close();toast('Rekening tersimpan')};
+  const py=sh.querySelector('#xPay');if(py)py.onclick=()=>{const v=-(bal()[x.id]||0);close();setTimeout(()=>addTx('tr',{to:x.id,amt:Math.max(0,v)}),250)};
   const d=sh.querySelector('#xD');if(d)d.onclick=()=>{close();del('acct',x.id)}})}
 
 /* ---------- add tx ---------- */
-function addTx(k0){if(typeof k0!='string')k0='';if(!S.acct.length){toast('Tambah rekening dulu ya');acctForm();return}
+function addTx(k0,pr){if(typeof k0!='string')k0='';pr=pr||{};if(!S.acct.length){toast('Tambah rekening dulu ya');acctForm();return}
  let kind='out',cat='Makan',a1=acc(S.set.lastAcc)?S.set.lastAcc:S.acct[0].id,a2=(S.acct.find(a=>a.id!=a1)||{}).id;
+ if(pr.to){a2=pr.to;if(a1==a2||acc(a1).bank=='Kartu kredit')a1=(S.acct.find(a=>a.id!=pr.to&&a.bank!='Kartu kredit')||S.acct.find(a=>a.id!=pr.to)||{}).id}
  const chips=(sel,id)=>S.acct.map(a=>`<button type="button" class="${a.id==sel?'on':''}" data-a="${esc(a.id)}">${dot(a.name,a.color)}${esc(a.name)}</button>`).join('');
  sheet(`<div class="seg" id="aK"><button class="on" data-k="out">Keluar</button><button data-k="in">Masuk</button><button data-k="tr">Transfer</button></div>
  <input class="amt money num" id="aA" inputmode="numeric" placeholder="Rp 0" autocomplete="off" aria-label="Nominal">
@@ -374,7 +376,7 @@ function addTx(k0){if(typeof k0!='string')k0='';if(!S.acct.length){toast('Tambah
    const t={id:nid(),kind,amt:a,acc:a1,note:q('#aN').value.trim(),date:q('#aD').value||today(),ts:Date.now()};
    if(kind=='tr'){t.to=a2;t.fee=num(q('#aFee').value)}else t.cat=cat;
    put('tx',t);S.set.lastAcc=a1;saveSet();close();toast(kind=='tr'?`Transfer ${short(a)} tersimpan`:`${kind=='out'?'Pengeluaran':'Pemasukan'} ${short(a)} tersimpan`)};
-  if(k0)q(`#aK [data-k=${k0}]`).click();setTimeout(()=>A.focus(),250)})}
+  if(k0)q(`#aK [data-k=${k0}]`).click();if(pr.amt)A.value=L(pr.amt);setTimeout(()=>A.focus(),250)})}
 $('#fab').onclick=addTx;
 
 /* ---------- goals ---------- */
