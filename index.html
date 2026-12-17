@@ -218,7 +218,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>+String(v??'').replace(/[^\d]/g,'')||0, pct=v=>parseFloat(String(v??'').replace(',','.'))||0;
 const fmt=n=>(n<0?'-':'')+'Rp '+Math.round(Math.abs(n)).toLocaleString('id-ID');
-const short=n=>{const a=Math.abs(n),s=n<0?'-':'';if(a>=1e9)return s+'Rp '+(a/1e9).toLocaleString('id-ID',{maximumFractionDigits:2})+' M';if(a>=1e6)return s+'Rp '+(a/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt';return fmt(n)};
+const cmp=n=>{const a=Math.abs(n),s=n<0?'-':'';if(a>=1e9)return s+'Rp '+(a/1e9).toLocaleString('id-ID',{maximumFractionDigits:2})+' M';if(a>=1e6)return s+'Rp '+(a/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt';return fmt(n)};
+const short=fmt;
 const L=v=>num(v)?num(v).toLocaleString('id-ID'):'';
 const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -404,7 +405,7 @@ function goalForm(x){x=x||{};sheet(`<h3 style="font-size:20px;margin-bottom:14px
 let PD=null;
 function line(svg,ser,xl){const W=svg.clientWidth||320,H=220,l=50,r=8,t=10,b=24,all=ser.flatMap(s=>s.v),mx=Math.max(1,...all),mn=Math.min(0,...all),n=ser[0].v.length-1||1;
  const X=i=>l+(W-l-r)*i/n,Y=v=>t+(H-t-b)*(1-(v-mn)/(mx-mn));let o='';
- for(let k=0;k<=3;k++){const v=mn+(mx-mn)*k/3;o+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${esc(short(v).replace('Rp ',''))}</text>`}
+ for(let k=0;k<=3;k++){const v=mn+(mx-mn)*k/3;o+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${esc(cmp(v).replace('Rp ',''))}</text>`}
  const st=Math.max(1,Math.ceil(n/6));for(let i=0;i<=n;i+=st)o+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${esc(xl(i))}</text>`;
  o+=`<path d="M${X(0)},${Y(mn)} L${ser[0].v.map((v,i)=>X(i)+','+Y(v)).join(' L')} L${X(n)},${Y(mn)}Z" fill="var(--g)" opacity=".1"/>`;
  ser.forEach(s=>o+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="${s.v.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`);
